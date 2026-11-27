@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | เที่ยวบ้านเรา</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e1f5fe; /* สีพื้นหลังเหมือนหน้าแรก */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #000000;
+        }
+
+        /* ส่วนหัว (Header) เหมือนหน้าแรก */
+        header {
+            background-color: #b3e5fc;
+            padding: 1rem;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #000000;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.35rem 0.75rem;
+            color: #000000;
+            text-decoration: underline;
+            border-radius: 0.35rem;
+            font-size: 1rem;
+        }
+
+        nav a:hover, nav a[aria-current="page"] {
+            background-color: #81d4fa;
+            color: #000000;
+        }
+
+        /* ส่วนเนื้อหากลางหน้า (Main) */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* กล่องเข้าสู่ระบบ (Login Card) */
+        .login-card {
+            background-color: #F2E9D3; /* สีครีมเดียวกับกรอบการ์ดหน้าแรก */
+            border: 1px solid #d1e2d7;
+            width: 100%;
+            max-width: 400px;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px 55px 10px 12px;
+            border: 1px solid #90caf9;
+            background-color: #ffffff;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #0288d1;
+        }
+
+        /* ปุ่มแสดง/ซ่อนรหัสผ่าน */
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #0277bd;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* แถว จดจำฉัน และ ลืมรหัสผ่าน */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: #222222;
+        }
+
+        .form-options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .form-options a {
+            color: #0277bd;
+            text-decoration: none;
+        }
+
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+
+        /* ปุ่มเข้าสู่ระบบ โทนฟ้าเดียวกับหน้าแรก */
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: #81d4fa;
+            color: #000000;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: #4fc3f7;
+        }
+
+        /* ลิงก์กลับหน้าหลัก */
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #0277bd;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        /* ส่วนท้าย (Footer) เหมือนหน้าแรก */
+        footer {
+            background-color: #b3e5fc;
+            padding: 1rem;
+            font-size: 14px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูด้านบน -->
+    <header>
+        <h1>เที่ยวบ้านเรา</h1>
+        <nav aria-label="เมนูหลัก">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="places.html">ที่เที่ยว</a></li>
+                <li><a href="food.html">อาหาร</a></li>
+                <li><a href="plan.html">วางแผนเที่ยว</a></li>
+                <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+                <li><a href="login.html" aria-current="page">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- กล่องฟอร์มเข้าสู่ระบบ -->
+    <main>
+        <div class="login-card">
+            <h2>เข้าสู่ระบบ</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">ชื่อผู้ใช้</label>
+                    <input type="text" id="username" name="username" placeholder="กรอกชื่อผู้ใช้" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">รหัสผ่าน</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="กรอกรหัสผ่าน" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">แสดง</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox" name="remember"> จดจำฉัน
+                    </label>
+                    <a href="#" onclick="alert('ฟีเจอร์กู้คืนรหัสผ่านกำลังปรับปรุงครับ'); return false;">ลืมรหัสผ่าน?</a>
+                </div>
+
+                <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+                <a href="index.html" class="back-home">กลับสู่หน้าหลัก</a>
+            </form>
+        </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บ -->
+    <footer>
+        <p>นางสาว รุจิรา พันดี 022   ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+    </footer>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const toggleBtn = document.querySelector(".toggle-password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleBtn.textContent = "ซ่อน";
+            } else {
+                passwordInput.type = "password";
+                toggleBtn.textContent = "แสดง";
+            }
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const username = document.getElementById("username").value.trim();
+            if (username) {
+                alert("ยินดีต้อนรับคุณ " + username + " เข้าสู่ระบบเที่ยวบ้านเรา");
+                window.location.href = "index.html";
+            }
+        });
+    </script>
+
+</body>
+</html>

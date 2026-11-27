@@ -1,0 +1,141 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.65;
+    color: #000000;        /* สีตัวอักษรที่แสดงผลในส่วนของเนื้อหาเว็บ */
+    background: #e1f5fe;    /* สีพื้นหลังของตัวเว็บ */
+}
+
+header, footer {
+    padding: 1rem;
+    color: #000000;
+    background: #b3e5fc;   /* สีพื้นหลังของส่วนหัวเว็บและท้ายเว็บ */
+}
+
+.site-name {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 0.35rem 0.75rem;
+    color: #000000;        /* สีตัวอักษรบนเมนู */
+    border-radius: 0.35rem;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+    background: #81d4fa;   /* พื้นหลังของเมนูเมื่อเอาเมาส์ไปวางชี้ */
+    color: #000000;
+}
+
+a:focus-visible {
+    outline: 3px solid #c67400;
+    outline-offset: 3px;
+}
+
+main {
+    width: min(92%, 56rem);
+    margin: 2rem auto;
+}
+
+.card {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #d1e2d7;
+    border-radius: 0.75rem;
+    background: #F2E9D3;  /* สีพื้นหลังของกรอบ card */
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+/* --- โค้ดใหม่: จัดขนาดรูปภาพภายในการ์ดให้พอดีกรอบ --- */
+.card img {
+    width: 200%;
+    height: 660px     /* กำหนดความสูงให้คงที่ */
+    object-fit: cover;   /* เต็มกรอบพอดีไม่เบี้ยว */
+    border-radius: 0.6em;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 0.35rem;
+    background: #81d4fa;  /* สีของปุ่ม */
+    color: white;
+    text-decoration: none;
+}
+
+/* --- เพิ่มโค้ด CSS สำหรับสไลด์รูปภาพต่อท้ายตรงนี้ --- */
+
+/* กรอบสไลด์รูปภาพ */
+.slideshow-container {
+    max-width: 720px;
+    margin: 25px auto 12px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+/* จุดบอกลำดับสไลด์ด้านล่าง */
+.dots-container {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 4px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+    background-color: #555;
+}
+
+/* เอฟเฟกต์ค่อยๆ เปลี่ยนภาพ */
+.fade {
+    animation: fadeEffect 0.6s;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
